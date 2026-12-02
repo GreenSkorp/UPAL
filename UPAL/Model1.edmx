@@ -1,0 +1,697 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище shoesModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Category$">
+          <Key>
+            <PropertyRef Name="ID_category" />
+          </Key>
+          <Property Name="ID_category" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Fabricator$">
+          <Key>
+            <PropertyRef Name="ID_fabricator" />
+          </Key>
+          <Property Name="ID_fabricator" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Order$">
+          <Key>
+            <PropertyRef Name="ID_order" />
+          </Key>
+          <Property Name="ID_order" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="article" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="date_order" Type="datetime" Nullable="false" />
+          <Property Name="date_delivery" Type="datetime" Nullable="false" />
+          <Property Name="ID_point" Type="int" Nullable="false" />
+          <Property Name="ID_user" Type="int" Nullable="false" />
+          <Property Name="claim_code" Type="int" Nullable="false" />
+          <Property Name="ID_status" Type="int" Nullable="false" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "shoes.dbo.OrderProduct$" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="OrderProduct$">
+          <Key>
+            <PropertyRef Name="ID_order" />
+            <PropertyRef Name="ID_product" />
+            <PropertyRef Name="quantity" />
+          </Key>
+          <Property Name="ID_order" Type="int" Nullable="false" />
+          <Property Name="ID_product" Type="int" Nullable="false" />
+          <Property Name="quantity" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Point$">
+          <Key>
+            <PropertyRef Name="ID_point" />
+          </Key>
+          <Property Name="ID_point" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="addres" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Product$">
+          <Key>
+            <PropertyRef Name="ID_product" />
+          </Key>
+          <Property Name="ID_product" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="article" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="unit" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="price" Type="float" Nullable="false" />
+          <Property Name="ID_supplier" Type="int" Nullable="false" />
+          <Property Name="ID_fabricator" Type="int" Nullable="false" />
+          <Property Name="ID_category" Type="int" Nullable="false" />
+          <Property Name="discount" Type="float" Nullable="false" />
+          <Property Name="stock_quantity" Type="int" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="image_url" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Role$">
+          <Key>
+            <PropertyRef Name="ID_role" />
+          </Key>
+          <Property Name="ID_role" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Status$">
+          <Key>
+            <PropertyRef Name="ID_status" />
+          </Key>
+          <Property Name="ID_status" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Supplier$">
+          <Key>
+            <PropertyRef Name="ID_supplier" />
+          </Key>
+          <Property Name="ID_supplier" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="User$">
+          <Key>
+            <PropertyRef Name="ID_user" />
+          </Key>
+          <Property Name="ID_user" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_role" Type="int" Nullable="false" />
+          <Property Name="full_name" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="login" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="password" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Order$_Point$">
+          <End Role="Point$" Type="Self.Point$" Multiplicity="1" />
+          <End Role="Order$" Type="Self.Order$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Point$">
+              <PropertyRef Name="ID_point" />
+            </Principal>
+            <Dependent Role="Order$">
+              <PropertyRef Name="ID_point" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order$_Status$">
+          <End Role="Status$" Type="Self.Status$" Multiplicity="1" />
+          <End Role="Order$" Type="Self.Order$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status$">
+              <PropertyRef Name="ID_status" />
+            </Principal>
+            <Dependent Role="Order$">
+              <PropertyRef Name="ID_status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order$_User$">
+          <End Role="User$" Type="Self.User$" Multiplicity="1" />
+          <End Role="Order$" Type="Self.Order$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User$">
+              <PropertyRef Name="ID_user" />
+            </Principal>
+            <Dependent Role="Order$">
+              <PropertyRef Name="ID_user" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderProduct$_Order$">
+          <End Role="Order$" Type="Self.Order$" Multiplicity="1" />
+          <End Role="OrderProduct$" Type="Self.OrderProduct$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Order$">
+              <PropertyRef Name="ID_order" />
+            </Principal>
+            <Dependent Role="OrderProduct$">
+              <PropertyRef Name="ID_order" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderProduct$_Product$">
+          <End Role="Product$" Type="Self.Product$" Multiplicity="1" />
+          <End Role="OrderProduct$" Type="Self.OrderProduct$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product$">
+              <PropertyRef Name="ID_product" />
+            </Principal>
+            <Dependent Role="OrderProduct$">
+              <PropertyRef Name="ID_product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product$_Category$">
+          <End Role="Category$" Type="Self.Category$" Multiplicity="1" />
+          <End Role="Product$" Type="Self.Product$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category$">
+              <PropertyRef Name="ID_category" />
+            </Principal>
+            <Dependent Role="Product$">
+              <PropertyRef Name="ID_category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product$_Fabricator$">
+          <End Role="Fabricator$" Type="Self.Fabricator$" Multiplicity="1" />
+          <End Role="Product$" Type="Self.Product$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Fabricator$">
+              <PropertyRef Name="ID_fabricator" />
+            </Principal>
+            <Dependent Role="Product$">
+              <PropertyRef Name="ID_fabricator" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product$_Supplier$">
+          <End Role="Supplier$" Type="Self.Supplier$" Multiplicity="1" />
+          <End Role="Product$" Type="Self.Product$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Supplier$">
+              <PropertyRef Name="ID_supplier" />
+            </Principal>
+            <Dependent Role="Product$">
+              <PropertyRef Name="ID_supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_User$_Role$">
+          <End Role="Role$" Type="Self.Role$" Multiplicity="1" />
+          <End Role="User$" Type="Self.User$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role$">
+              <PropertyRef Name="ID_role" />
+            </Principal>
+            <Dependent Role="User$">
+              <PropertyRef Name="ID_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище shoesModelContainer">
+          <EntitySet Name="Category$" EntityType="Self.Category$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Fabricator$" EntityType="Self.Fabricator$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Order$" EntityType="Self.Order$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Point$" EntityType="Self.Point$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product$" EntityType="Self.Product$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Role$" EntityType="Self.Role$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Status$" EntityType="Self.Status$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Supplier$" EntityType="Self.Supplier$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="User$" EntityType="Self.User$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderProduct$" EntityType="Self.OrderProduct$" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OrderProduct$].[ID_order] AS [ID_order], 
+    [OrderProduct$].[ID_product] AS [ID_product], 
+    [OrderProduct$].[quantity] AS [quantity]
+    FROM [dbo].[OrderProduct$] AS [OrderProduct$]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_Order$_Point$" Association="Self.FK_Order$_Point$">
+            <End Role="Point$" EntitySet="Point$" />
+            <End Role="Order$" EntitySet="Order$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order$_Status$" Association="Self.FK_Order$_Status$">
+            <End Role="Status$" EntitySet="Status$" />
+            <End Role="Order$" EntitySet="Order$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order$_User$" Association="Self.FK_Order$_User$">
+            <End Role="User$" EntitySet="User$" />
+            <End Role="Order$" EntitySet="Order$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderProduct$_Order$" Association="Self.FK_OrderProduct$_Order$">
+            <End Role="Order$" EntitySet="Order$" />
+            <End Role="OrderProduct$" EntitySet="OrderProduct$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderProduct$_Product$" Association="Self.FK_OrderProduct$_Product$">
+            <End Role="Product$" EntitySet="Product$" />
+            <End Role="OrderProduct$" EntitySet="OrderProduct$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product$_Category$" Association="Self.FK_Product$_Category$">
+            <End Role="Category$" EntitySet="Category$" />
+            <End Role="Product$" EntitySet="Product$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product$_Fabricator$" Association="Self.FK_Product$_Fabricator$">
+            <End Role="Fabricator$" EntitySet="Fabricator$" />
+            <End Role="Product$" EntitySet="Product$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product$_Supplier$" Association="Self.FK_Product$_Supplier$">
+            <End Role="Supplier$" EntitySet="Supplier$" />
+            <End Role="Product$" EntitySet="Product$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_User$_Role$" Association="Self.FK_User$_Role$">
+            <End Role="Role$" EntitySet="Role$" />
+            <End Role="User$" EntitySet="User$" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="shoesModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Category_">
+          <Key>
+            <PropertyRef Name="ID_category" />
+          </Key>
+          <Property Name="ID_category" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Product_" Relationship="Self.FK_Product__Category_" FromRole="Category_" ToRole="Product_" />
+        </EntityType>
+        <EntityType Name="Fabricator_">
+          <Key>
+            <PropertyRef Name="ID_fabricator" />
+          </Key>
+          <Property Name="ID_fabricator" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Product_" Relationship="Self.FK_Product__Fabricator_" FromRole="Fabricator_" ToRole="Product_" />
+        </EntityType>
+        <EntityType Name="Order_">
+          <Key>
+            <PropertyRef Name="ID_order" />
+          </Key>
+          <Property Name="ID_order" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="article" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="date_order" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="date_delivery" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ID_point" Type="Int32" Nullable="false" />
+          <Property Name="ID_user" Type="Int32" Nullable="false" />
+          <Property Name="claim_code" Type="Int32" Nullable="false" />
+          <Property Name="ID_status" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Point_" Relationship="Self.FK_Order__Point_" FromRole="Order_" ToRole="Point_" />
+          <NavigationProperty Name="Status_" Relationship="Self.FK_Order__Status_" FromRole="Order_" ToRole="Status_" />
+          <NavigationProperty Name="User_" Relationship="Self.FK_Order__User_" FromRole="Order_" ToRole="User_" />
+          <NavigationProperty Name="OrderProduct_" Relationship="Self.FK_OrderProduct__Order_" FromRole="Order_" ToRole="OrderProduct_" />
+        </EntityType>
+        <EntityType Name="Point_">
+          <Key>
+            <PropertyRef Name="ID_point" />
+          </Key>
+          <Property Name="ID_point" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="addres" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Order_" Relationship="Self.FK_Order__Point_" FromRole="Point_" ToRole="Order_" />
+        </EntityType>
+        <EntityType Name="Product_">
+          <Key>
+            <PropertyRef Name="ID_product" />
+          </Key>
+          <Property Name="ID_product" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="article" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="unit" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="price" Type="Double" Nullable="false" />
+          <Property Name="ID_supplier" Type="Int32" Nullable="false" />
+          <Property Name="ID_fabricator" Type="Int32" Nullable="false" />
+          <Property Name="ID_category" Type="Int32" Nullable="false" />
+          <Property Name="discount" Type="Double" Nullable="false" />
+          <Property Name="stock_quantity" Type="Int32" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="image_url" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Category_" Relationship="Self.FK_Product__Category_" FromRole="Product_" ToRole="Category_" />
+          <NavigationProperty Name="Fabricator_" Relationship="Self.FK_Product__Fabricator_" FromRole="Product_" ToRole="Fabricator_" />
+          <NavigationProperty Name="OrderProduct_" Relationship="Self.FK_OrderProduct__Product_" FromRole="Product_" ToRole="OrderProduct_" />
+          <NavigationProperty Name="Supplier_" Relationship="Self.FK_Product__Supplier_" FromRole="Product_" ToRole="Supplier_" />
+        </EntityType>
+        <EntityType Name="Role_">
+          <Key>
+            <PropertyRef Name="ID_role" />
+          </Key>
+          <Property Name="ID_role" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="User_" Relationship="Self.FK_User__Role_" FromRole="Role_" ToRole="User_" />
+        </EntityType>
+        <EntityType Name="Status_">
+          <Key>
+            <PropertyRef Name="ID_status" />
+          </Key>
+          <Property Name="ID_status" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Order_" Relationship="Self.FK_Order__Status_" FromRole="Status_" ToRole="Order_" />
+        </EntityType>
+        <EntityType Name="Supplier_">
+          <Key>
+            <PropertyRef Name="ID_supplier" />
+          </Key>
+          <Property Name="ID_supplier" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Product_" Relationship="Self.FK_Product__Supplier_" FromRole="Supplier_" ToRole="Product_" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="User_">
+          <Key>
+            <PropertyRef Name="ID_user" />
+          </Key>
+          <Property Name="ID_user" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_role" Type="Int32" Nullable="false" />
+          <Property Name="full_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="login" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Order_" Relationship="Self.FK_Order__User_" FromRole="User_" ToRole="Order_" />
+          <NavigationProperty Name="Role_" Relationship="Self.FK_User__Role_" FromRole="User_" ToRole="Role_" />
+        </EntityType>
+        <EntityType Name="OrderProduct_">
+          <Key>
+            <PropertyRef Name="ID_order" />
+            <PropertyRef Name="ID_product" />
+            <PropertyRef Name="quantity" />
+          </Key>
+          <Property Name="ID_order" Type="Int32" Nullable="false" />
+          <Property Name="ID_product" Type="Int32" Nullable="false" />
+          <Property Name="quantity" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Order_" Relationship="Self.FK_OrderProduct__Order_" FromRole="OrderProduct_" ToRole="Order_" />
+          <NavigationProperty Name="Product_" Relationship="Self.FK_OrderProduct__Product_" FromRole="OrderProduct_" ToRole="Product_" />
+        </EntityType>
+        <Association Name="FK_Product__Category_">
+          <End Role="Category_" Type="Self.Category_" Multiplicity="1" />
+          <End Role="Product_" Type="Self.Product_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category_">
+              <PropertyRef Name="ID_category" />
+            </Principal>
+            <Dependent Role="Product_">
+              <PropertyRef Name="ID_category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product__Fabricator_">
+          <End Role="Fabricator_" Type="Self.Fabricator_" Multiplicity="1" />
+          <End Role="Product_" Type="Self.Product_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Fabricator_">
+              <PropertyRef Name="ID_fabricator" />
+            </Principal>
+            <Dependent Role="Product_">
+              <PropertyRef Name="ID_fabricator" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order__Point_">
+          <End Role="Point_" Type="Self.Point_" Multiplicity="1" />
+          <End Role="Order_" Type="Self.Order_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Point_">
+              <PropertyRef Name="ID_point" />
+            </Principal>
+            <Dependent Role="Order_">
+              <PropertyRef Name="ID_point" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order__Status_">
+          <End Role="Status_" Type="Self.Status_" Multiplicity="1" />
+          <End Role="Order_" Type="Self.Order_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status_">
+              <PropertyRef Name="ID_status" />
+            </Principal>
+            <Dependent Role="Order_">
+              <PropertyRef Name="ID_status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order__User_">
+          <End Role="User_" Type="Self.User_" Multiplicity="1" />
+          <End Role="Order_" Type="Self.Order_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User_">
+              <PropertyRef Name="ID_user" />
+            </Principal>
+            <Dependent Role="Order_">
+              <PropertyRef Name="ID_user" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderProduct__Order_">
+          <End Role="Order_" Type="Self.Order_" Multiplicity="1" />
+          <End Role="OrderProduct_" Type="Self.OrderProduct_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Order_">
+              <PropertyRef Name="ID_order" />
+            </Principal>
+            <Dependent Role="OrderProduct_">
+              <PropertyRef Name="ID_order" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderProduct__Product_">
+          <End Role="Product_" Type="Self.Product_" Multiplicity="1" />
+          <End Role="OrderProduct_" Type="Self.OrderProduct_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product_">
+              <PropertyRef Name="ID_product" />
+            </Principal>
+            <Dependent Role="OrderProduct_">
+              <PropertyRef Name="ID_product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product__Supplier_">
+          <End Role="Supplier_" Type="Self.Supplier_" Multiplicity="1" />
+          <End Role="Product_" Type="Self.Product_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Supplier_">
+              <PropertyRef Name="ID_supplier" />
+            </Principal>
+            <Dependent Role="Product_">
+              <PropertyRef Name="ID_supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_User__Role_">
+          <End Role="Role_" Type="Self.Role_" Multiplicity="1" />
+          <End Role="User_" Type="Self.User_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role_">
+              <PropertyRef Name="ID_role" />
+            </Principal>
+            <Dependent Role="User_">
+              <PropertyRef Name="ID_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="shoesEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Category_" EntityType="Self.Category_" />
+          <EntitySet Name="Fabricator_" EntityType="Self.Fabricator_" />
+          <EntitySet Name="Order_" EntityType="Self.Order_" />
+          <EntitySet Name="Point_" EntityType="Self.Point_" />
+          <EntitySet Name="Product_" EntityType="Self.Product_" />
+          <EntitySet Name="Role_" EntityType="Self.Role_" />
+          <EntitySet Name="Status_" EntityType="Self.Status_" />
+          <EntitySet Name="Supplier_" EntityType="Self.Supplier_" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="User_" EntityType="Self.User_" />
+          <EntitySet Name="OrderProduct_" EntityType="Self.OrderProduct_" />
+          <AssociationSet Name="FK_Product__Category_" Association="Self.FK_Product__Category_">
+            <End Role="Category_" EntitySet="Category_" />
+            <End Role="Product_" EntitySet="Product_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product__Fabricator_" Association="Self.FK_Product__Fabricator_">
+            <End Role="Fabricator_" EntitySet="Fabricator_" />
+            <End Role="Product_" EntitySet="Product_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order__Point_" Association="Self.FK_Order__Point_">
+            <End Role="Point_" EntitySet="Point_" />
+            <End Role="Order_" EntitySet="Order_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order__Status_" Association="Self.FK_Order__Status_">
+            <End Role="Status_" EntitySet="Status_" />
+            <End Role="Order_" EntitySet="Order_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order__User_" Association="Self.FK_Order__User_">
+            <End Role="User_" EntitySet="User_" />
+            <End Role="Order_" EntitySet="Order_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderProduct__Order_" Association="Self.FK_OrderProduct__Order_">
+            <End Role="Order_" EntitySet="Order_" />
+            <End Role="OrderProduct_" EntitySet="OrderProduct_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderProduct__Product_" Association="Self.FK_OrderProduct__Product_">
+            <End Role="Product_" EntitySet="Product_" />
+            <End Role="OrderProduct_" EntitySet="OrderProduct_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product__Supplier_" Association="Self.FK_Product__Supplier_">
+            <End Role="Supplier_" EntitySet="Supplier_" />
+            <End Role="Product_" EntitySet="Product_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_User__Role_" Association="Self.FK_User__Role_">
+            <End Role="Role_" EntitySet="Role_" />
+            <End Role="User_" EntitySet="User_" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище shoesModelContainer" CdmEntityContainer="shoesEntities">
+          <EntitySetMapping Name="Category_">
+            <EntityTypeMapping TypeName="shoesModel.Category_">
+              <MappingFragment StoreEntitySet="Category$">
+                <ScalarProperty Name="ID_category" ColumnName="ID_category" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Fabricator_">
+            <EntityTypeMapping TypeName="shoesModel.Fabricator_">
+              <MappingFragment StoreEntitySet="Fabricator$">
+                <ScalarProperty Name="ID_fabricator" ColumnName="ID_fabricator" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Order_">
+            <EntityTypeMapping TypeName="shoesModel.Order_">
+              <MappingFragment StoreEntitySet="Order$">
+                <ScalarProperty Name="ID_order" ColumnName="ID_order" />
+                <ScalarProperty Name="article" ColumnName="article" />
+                <ScalarProperty Name="date_order" ColumnName="date_order" />
+                <ScalarProperty Name="date_delivery" ColumnName="date_delivery" />
+                <ScalarProperty Name="ID_point" ColumnName="ID_point" />
+                <ScalarProperty Name="ID_user" ColumnName="ID_user" />
+                <ScalarProperty Name="claim_code" ColumnName="claim_code" />
+                <ScalarProperty Name="ID_status" ColumnName="ID_status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Point_">
+            <EntityTypeMapping TypeName="shoesModel.Point_">
+              <MappingFragment StoreEntitySet="Point$">
+                <ScalarProperty Name="ID_point" ColumnName="ID_point" />
+                <ScalarProperty Name="addres" ColumnName="addres" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Product_">
+            <EntityTypeMapping TypeName="shoesModel.Product_">
+              <MappingFragment StoreEntitySet="Product$">
+                <ScalarProperty Name="ID_product" ColumnName="ID_product" />
+                <ScalarProperty Name="article" ColumnName="article" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="unit" ColumnName="unit" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="ID_supplier" ColumnName="ID_supplier" />
+                <ScalarProperty Name="ID_fabricator" ColumnName="ID_fabricator" />
+                <ScalarProperty Name="ID_category" ColumnName="ID_category" />
+                <ScalarProperty Name="discount" ColumnName="discount" />
+                <ScalarProperty Name="stock_quantity" ColumnName="stock_quantity" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="image_url" ColumnName="image_url" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Role_">
+            <EntityTypeMapping TypeName="shoesModel.Role_">
+              <MappingFragment StoreEntitySet="Role$">
+                <ScalarProperty Name="ID_role" ColumnName="ID_role" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Status_">
+            <EntityTypeMapping TypeName="shoesModel.Status_">
+              <MappingFragment StoreEntitySet="Status$">
+                <ScalarProperty Name="ID_status" ColumnName="ID_status" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Supplier_">
+            <EntityTypeMapping TypeName="shoesModel.Supplier_">
+              <MappingFragment StoreEntitySet="Supplier$">
+                <ScalarProperty Name="ID_supplier" ColumnName="ID_supplier" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="shoesModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="User_">
+            <EntityTypeMapping TypeName="shoesModel.User_">
+              <MappingFragment StoreEntitySet="User$">
+                <ScalarProperty Name="ID_user" ColumnName="ID_user" />
+                <ScalarProperty Name="ID_role" ColumnName="ID_role" />
+                <ScalarProperty Name="full_name" ColumnName="full_name" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password" ColumnName="password" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderProduct_">
+            <EntityTypeMapping TypeName="shoesModel.OrderProduct_">
+              <MappingFragment StoreEntitySet="OrderProduct$">
+                <ScalarProperty Name="ID_order" ColumnName="ID_order" />
+                <ScalarProperty Name="ID_product" ColumnName="ID_product" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
