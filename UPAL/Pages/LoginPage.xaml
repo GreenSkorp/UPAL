@@ -14,7 +14,7 @@
             <TextBox x:Name="LoginTextBox"  Width="150" Height="20" Margin="5" />
             <TextBlock Text="Пароль" Margin="5"/>
             <TextBox x:Name="PassTextBox" Width="150" Height="20" Margin="5" />
-            <Button x:Name="LogBtn" Width="70" Height="20" Margin="10">
+            <Button x:Name="LogBtn" Width="70" Height="20" Margin="10" Click="LogBtn_Click">
                 Вход
             </Button>
         </StackPanel>

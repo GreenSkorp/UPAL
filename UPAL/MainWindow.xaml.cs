@@ -20,10 +20,30 @@ namespace UPAL
     /// </summary>
     public partial class MainWindow : Window
     {
+        static public User_ UserData;
         public MainWindow()
         {
             InitializeComponent();
             
+        }
+
+        public void UpdateUI()
+        {
+            if (UserData == null)
+            {
+                LogBtn.Visibility = Visibility.Visible;
+                LogOutBtn.Visibility = Visibility.Collapsed;
+                FIOText.Text = "";
+            }
+            else
+            {
+                LogBtn.Visibility = Visibility.Collapsed;
+                LogOutBtn.Visibility = Visibility.Visible;
+                FIOText.Text = UserData.full_name;
+            }
+            if (UserData != null)
+            {
+            }
         }
 
         private void LogBtn_Click(object sender, RoutedEventArgs e)
@@ -41,7 +61,17 @@ namespace UPAL
 
         private void HomeBtn_Click(object sender, RoutedEventArgs e)
         {
+            MainFrame.Navigate(new ProductListPage());
+        }
 
+        private void LogOutBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show("Вы уверены, что хотите выйти?", "Выход", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+            {
+                UserData = null;
+                UpdateUI();
+                MainFrame.Navigate(new ProductListPage());
+            }
         }
     }
 }

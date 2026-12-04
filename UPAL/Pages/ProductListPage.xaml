@@ -19,7 +19,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="auto"/>
                             </Grid.ColumnDefinitions>
-                            <Image Height="100" Width="120" Source="{Binding image_url}" Margin="0 0 15 0"/>
+                            <Image Height="100" Width="120" Source="{Binding CoverPathImg}" Margin="0 0 15 0"/>
 
                             <StackPanel Grid.Column="1">
                                 <WrapPanel>

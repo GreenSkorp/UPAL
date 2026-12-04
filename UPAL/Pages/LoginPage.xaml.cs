@@ -24,5 +24,33 @@ namespace UPAL.Pages
         {
             InitializeComponent();
         }
+
+        private void LogBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(LoginTextBox.Text)
+                            || string.IsNullOrEmpty(PassTextBox.Text))
+            {
+                MessageBox.Show("Заполните все поля!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            var user = Core.context.User_.FirstOrDefault(u => u.login == LoginTextBox.Text && u.password == PassTextBox.Text);
+            if (user == null)
+            {
+                MessageBox.Show("Нет такого пользователя", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            MessageBox.Show("Вы успешно вошли в систему", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+
+            MainWindow.UserData = user;
+            if (Application.Current.MainWindow is MainWindow mainWin)
+            {
+                mainWin.UpdateUI();
+            }
+
+
+            NavigationService.Navigate(new ProductListPage());
+
+        }
+    
     }
 }

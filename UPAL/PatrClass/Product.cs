@@ -6,11 +6,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Controls;
+using System.Xml.Linq;
 
 namespace UPAL
 {
     public partial class Product_
     {
+        public string CategoryName => $"{Category_?.name}  |  {name}";
+
         private string _coverPathImg = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", "picture.png");
         public string CoverPathImg
         {
