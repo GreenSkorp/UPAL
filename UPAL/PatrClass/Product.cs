@@ -28,5 +28,26 @@ namespace UPAL
                 _coverPathImg = value;
             }
         }
+        public bool IsStock => stock_quantity > 0;
+        public bool IsDiscountBig => stock_quantity > 0 && discount >= 15;
+        private double totalPrice;
+        public bool IsDiscount => discount > 0;
+
+        public double TotalPrice
+        {
+            get
+            {
+                if (discount!=0)
+                {
+                    totalPrice = price - (price * discount / 100);
+                }
+                return totalPrice;
+            }
+            set
+            {
+                totalPrice = value;
+            }
+        }
+
     }
 }
