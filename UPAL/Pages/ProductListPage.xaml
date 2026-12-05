@@ -13,8 +13,8 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-            <WrapPanel Grid.Row="0">
-                <TextBox x:Name="FiltrTextBox" MinWidth="200" Margin="0 0 5 0" VerticalAlignment="Bottom" TextChanged="FiltrTextBox_TextChanged"/>
+            <WrapPanel Grid.Row="0" Margin="10 5 0 0">
+                <TextBox x:Name="FiltrTextBox" MinWidth="200" Margin="0 0 5 0" VerticalAlignment="Center" TextChanged="FiltrTextBox_TextChanged"/>
                 <StackPanel Margin="5 0">
                     <TextBlock Text="Сортировка" />
 
@@ -25,7 +25,8 @@
                     <TextBlock Text="Фильтровать" />
                     <ComboBox Width="130" x:Name="comboFilt" SelectionChanged="comboFilt_SelectionChanged"/>
                 </StackPanel>
-            </WrapPanel>
+            <Button Margin=" 15 0 0 0" x:Name="NewProductBtn" Content="Добавить товар" Height="25" Width="100" Click="NewProductBtn_Click"/>
+        </WrapPanel>
             <ListView d:ItemsSource="{d:SampleData ItemCount=5}" Grid.Row="1"
                   x:Name="ListProduct" HorizontalContentAlignment="Stretch" 
                   Padding="5" Margin="5" MouseDoubleClick="Item_Click" VerticalAlignment="Stretch">

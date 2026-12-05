@@ -22,6 +22,8 @@ namespace UPAL.Pages
     public partial class ProductListPage : Page
     {
         public List<Product_> Products { get; set; } = Core.context.Product_.ToList();
+        public List<Fabricator_> Fabricators_ { get; set; } = Core.context.Fabricator_.ToList();
+
         public List<string> SortingLst { get; set; }
         public List<string> FiltringLst { get; set; }
         private List<Product_> _allProducts;
@@ -42,20 +44,17 @@ namespace UPAL.Pages
                 "По убыванию скидки",
             };
             comboSort.ItemsSource = SortingLst;
-            comboSort.SelectedIndex = 0;
-
-            FiltringLst = new List<string>
+            FiltringLst = new List<string>();
+            FiltringLst.Add("Все производители");
+            foreach (var a in Fabricators_)
             {
-                "Все диапазоны",
-                "0-11,99%",
-                "12 - 18,99 %",
-                "19 % и более",
+                FiltringLst.Add(a.name);
+            }
 
-            };
+            ReloadData();
             comboFilt.ItemsSource = FiltringLst;
             comboFilt.SelectedIndex = 0;
-            ReloadData();
-            Sorting();
+            comboSort.SelectedIndex = 0;
         }
         public void ReloadData()
         {
@@ -67,25 +66,20 @@ namespace UPAL.Pages
         public void Sorting()
         {
             List<Product_> lstProduct;
-            var searchTxt = FiltrTextBox.Text.ToLower();
+            string FabrFilt = comboFilt.SelectedItem.ToString();
+            string searchTxt = FiltrTextBox.Text;
 
-            switch (comboFilt.SelectedItem)
+            if (FabrFilt == "Все производители")
             {
-                case "0-11,99%":
-                    lstProduct = _allProducts.Where(p => p.discount >= 0 && p.discount <= 11.99).ToList();
-                    break;
-                case "12 - 18,99 %":
-                    lstProduct = _allProducts.Where(p => p.discount >= 12 && p.discount <= 18.99).ToList();
-                    break;
-                case "19 % и более":
-                    lstProduct = _allProducts.Where(p => p.discount >= 19).ToList();
-                    break;
-                default:
-                    lstProduct = _allProducts;
-                    break;
+                lstProduct = _allProducts.ToList();
+            }
+            else
+            {
+            lstProduct = _allProducts.Where(p => p.Fabricator_.name == FabrFilt).ToList();
             }
 
-            if (FiltrTextBox.Text.Length != 0)
+
+            if (searchTxt.Length != 0)
             {
                 lstProduct = _allProducts.Where(p =>
                 p.name.ToLower().Contains(searchTxt) ||
@@ -122,11 +116,11 @@ namespace UPAL.Pages
 
                     break;
             }
-
-
-
             Products = lstProduct;
             ListProduct.ItemsSource = Products;
+
+
+
         }
 
 
@@ -152,6 +146,16 @@ namespace UPAL.Pages
 
         private void Item_Click(object sender, MouseButtonEventArgs e)
         {
+            //if (MainWindow.UserData?.ID_role != 1) return;
+            Product_ product = (sender as ListBox).SelectedItem as Product_;
+
+            NavigationService.Navigate(new ProductInfoPage(product));
+            Sorting();
+        }
+
+        private void NewProductBtn_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new ProductInfoPage());
 
         }
     }
