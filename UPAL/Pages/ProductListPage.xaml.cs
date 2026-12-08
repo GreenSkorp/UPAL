@@ -21,7 +21,7 @@ namespace UPAL.Pages
     /// </summary>
     public partial class ProductListPage : Page
     {
-        public List<Product_> Products { get; set; } = Core.context.Product_.ToList();
+        public ObservableCollection<Product_> Products { get; set; } = new ObservableCollection<Product_>();
         public List<Fabricator_> Fabricators_ { get; set; } = Core.context.Fabricator_.ToList();
 
         public List<string> SortingLst { get; set; }
@@ -34,6 +34,15 @@ namespace UPAL.Pages
         public ProductListPage()
         {
             InitializeComponent();
+            if (MainWindow.UserData?.ID_role == 3)
+            {
+                SortPanel.Visibility = Visibility.Collapsed;
+            }
+            if (MainWindow.UserData?.ID_role == 2)
+            {
+                NewProductBtn.Visibility = Visibility.Collapsed;
+            }
+
             SortingLst = new List<string> {
                 "Все",
                 "По возрастанию количества на складе",
@@ -60,7 +69,11 @@ namespace UPAL.Pages
         {
             _allProducts = Core.context.Product_.ToList();
 
-            Products = _allProducts;
+            Products.Clear();
+            foreach(var a in _allProducts)
+            {
+                Products.Add(a);
+            }
             //Sorting();
         }
         public void Sorting()
@@ -116,7 +129,11 @@ namespace UPAL.Pages
 
                     break;
             }
-            Products = lstProduct;
+            Products.Clear();
+            foreach (var a in lstProduct)
+            {
+                Products.Add(a);
+            }
             ListProduct.ItemsSource = Products;
 
 
@@ -146,17 +163,25 @@ namespace UPAL.Pages
 
         private void Item_Click(object sender, MouseButtonEventArgs e)
         {
-            //if (MainWindow.UserData?.ID_role != 1) return;
-            Product_ product = (sender as ListBox).SelectedItem as Product_;
+            if (MainWindow.UserData?.ID_role != 1) return;
 
+            Product_ product = (sender as ListBox).SelectedItem as Product_;
             NavigationService.Navigate(new ProductInfoPage(product));
-            Sorting();
+                Sorting();
+            
+
         }
 
         private void NewProductBtn_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new ProductInfoPage());
 
+        }
+
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            ReloadData();
+            Sorting();
         }
     }
 

@@ -31,13 +31,11 @@ namespace UPAL
         {
             if (UserData == null)
             {
-                LogBtn.Visibility = Visibility.Visible;
                 LogOutBtn.Visibility = Visibility.Collapsed;
                 FIOText.Text = "";
             }
             else
             {
-                LogBtn.Visibility = Visibility.Collapsed;
                 LogOutBtn.Visibility = Visibility.Visible;
                 FIOText.Text = UserData.full_name;
             }
@@ -70,7 +68,7 @@ namespace UPAL
             {
                 UserData = null;
                 UpdateUI();
-                MainFrame.Navigate(new ProductListPage());
+                MainFrame.Navigate(new LoginPage());
             }
         }
     }

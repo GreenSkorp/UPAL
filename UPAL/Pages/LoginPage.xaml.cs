@@ -28,12 +28,12 @@ namespace UPAL.Pages
         private void LogBtn_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(LoginTextBox.Text)
-                            || string.IsNullOrEmpty(PassTextBox.Text))
+                            || string.IsNullOrEmpty(PassTextBox.Password))
             {
                 MessageBox.Show("Заполните все поля!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            var user = Core.context.User_.FirstOrDefault(u => u.login == LoginTextBox.Text && u.password == PassTextBox.Text);
+            var user = Core.context.User_.FirstOrDefault(u => u.login == LoginTextBox.Text && u.password == PassTextBox.Password);
             if (user == null)
             {
                 MessageBox.Show("Нет такого пользователя", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);

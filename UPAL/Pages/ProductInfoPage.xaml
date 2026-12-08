@@ -16,15 +16,16 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         <StackPanel Margin="10">
-            <Image x:Name="ImageBox" Width="200" Height="180" Margin="0 0 0 15" Source="{Binding CurrProduct.CoverPathImg, Mode=TwoWay}"/>
+            <Image x:Name="ImageBox" Width="200" Height="180" Margin="0 0 0 15" />
             <Button x:Name="ImageChangeBtn" Margin="10" Width="180" Height="20" Content="Изменить изображение" Click="ImageChangeBtn_Click"/>
-            <Button x:Name="ImageAddBtn" Margin="10" Width="180" Height="20" Content="Добавить изображение" Click="ImageAddBtn_Click"/>
-            
+
             <Button x:Name="SaveBtn" Margin="10" Width="180" Height="20" Content="Сохранить данные" Click="SaveBtn_Click"/>
+            <Button x:Name="DeleteBtn" Margin="10" Width="180" Height="20" Foreground="DarkRed" Content="Удалить товар" Click="DeleteBtn_Click" />
         </StackPanel>
 
         <Grid Grid.Column="1" Margin="30 20 20 20">
             <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -41,29 +42,33 @@
             </WrapPanel>
             <WrapPanel Grid.Row="1" Margin="5">
                 <TextBlock Text="Производитель:" Margin="3"/>
-                <ComboBox x:Name="FabricatorCombo" ItemsSource="{Binding Fabricators}" SelectedValue="{Binding CurrProduct.Fabricator_.name, Mode=TwoWay}" Width="200" Height="20"/>
+                <ComboBox x:Name="FabricatorCombo" ItemsSource="{Binding Fabricators}" SelectedItem="{Binding CurrProduct.Fabricator_, Mode=TwoWay}" DisplayMemberPath="name" Width="200" Height="20"/>
             </WrapPanel>
             <WrapPanel Grid.Row="2" Margin="5">
                 <TextBlock Text="Поставщик:" Margin="3"/>
-                <ComboBox x:Name="SupplierCombo" ItemsSource="{Binding Suppliers}" SelectedValue="{Binding CurrProduct.Supplier_.name, Mode=TwoWay}" Width="200" Height="20"/>
+                <ComboBox x:Name="SupplierCombo" ItemsSource="{Binding Suppliers}" SelectedItem="{Binding CurrProduct.Supplier_, Mode=TwoWay}" DisplayMemberPath="name" Width="200" Height="20"/>
             </WrapPanel>
             <WrapPanel Grid.Row="3" Margin="5">
-                <TextBlock Text="Цена:" Margin="3"/>
-                <TextBox x:Name="PriceBox" Text="{Binding CurrProduct.price, Mode=TwoWay, ValidatesOnExceptions=True, NotifyOnValidationError=True}" Width="200" Height="20"/>
+                <TextBlock Text="Категория:" Margin="3"/>
+                <ComboBox x:Name="CategoryCombo" ItemsSource="{Binding Categories}" SelectedItem="{Binding CurrProduct.Category_, Mode=TwoWay}" DisplayMemberPath="name" Width="200" Height="20"/>
             </WrapPanel>
             <WrapPanel Grid.Row="4" Margin="5">
+                <TextBlock Text="Цена:" Margin="3"/>
+                <TextBox x:Name="PriceBox" Text="{Binding CurrProduct.price, Mode=TwoWay, ValidatesOnExceptions=True, NotifyOnValidationError=True}"  Width="200" Height="20"/>
+            </WrapPanel>
+            <WrapPanel Grid.Row="5" Margin="5">
                 <TextBlock Text="Единица измерения:" Margin="3"/>
                 <TextBox x:Name="UnitBox" Text="{Binding CurrProduct.unit, Mode=TwoWay}" Width="200" Height="20"/>
             </WrapPanel>
-            <WrapPanel Grid.Row="5" Margin="5">
+            <WrapPanel Grid.Row="6" Margin="5">
                 <TextBlock Text="Количество на складе:" Margin="3"/>
                 <TextBox x:Name="StockBox" Text="{Binding CurrProduct.stock_quantity, Mode=TwoWay, ValidatesOnExceptions=True, NotifyOnValidationError=True}" Width="200" Height="20"/>
             </WrapPanel>
-            <WrapPanel Grid.Row="6" Margin="5">
+            <WrapPanel Grid.Row="7" Margin="5">
                 <TextBlock Text="Действующая скидка:" Margin="3"/>
                 <TextBox x:Name="DiscountBox" Text="{Binding CurrProduct.discount, Mode=TwoWay, ValidatesOnExceptions=True, NotifyOnValidationError=True}" Width="200" Height="20"/>
             </WrapPanel>
-            <WrapPanel Grid.Row="7" Margin="5">
+            <WrapPanel Grid.Row="8" Margin="5">
                 <TextBlock Text="Описание:" Margin="3"/>
                 <TextBox x:Name="DecriptBox" Text="{Binding CurrProduct.description, Mode=TwoWay}" Width="250" Height="60"/>
             </WrapPanel>

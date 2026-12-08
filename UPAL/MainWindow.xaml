@@ -11,10 +11,8 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <WrapPanel Grid.Row="0" HorizontalAlignment="Stretch">
-            <Button x:Name="HomeBtn" Width="70" Height="20" Margin="5" Content="Каталог" Click="HomeBtn_Click"/>
-            <Button x:Name="BackBtn" Width="70" Height="20" Margin="5" Content="Назад" Click="BackBtn_Click"/>
-            <Button x:Name="LogBtn" Width="70" Height="20" Margin="5" Content="Вход" Visibility="Visible" Click="LogBtn_Click"/>
+        <Button Grid.Row="0" HorizontalAlignment="Left" x:Name="BackBtn" Width="70" Height="20" Margin="5" Content="Назад" Click="BackBtn_Click"/>
+        <WrapPanel Grid.Row="0" HorizontalAlignment="Right" Margin=" 0 0 15 0">
             <Button x:Name="LogOutBtn" Width="70" Height="20" Margin="5" Content="Выход" Visibility="Collapsed" Click="LogOutBtn_Click"/>
             <TextBlock x:Name="FIOText" Margin=" 15 0 0 0" VerticalAlignment="Center"/>
         </WrapPanel>
